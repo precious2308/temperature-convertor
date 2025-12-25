@@ -1,0 +1,30 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main (String [] args){
+
+        Scanner convert = new Scanner(System.in);
+
+        double temperature;
+        double newTemperature;
+        String unit;
+
+
+        System.out.println("WELCOME TO THE TEMPERATURE CONVERTOR");
+        System.out.println();
+
+        System.out.print("What is your temperature? ");
+        temperature = convert.nextDouble();
+        convert.nextLine();
+
+
+
+        System.out.println("Convert to Celsius to Fahrenheit? ( C or F): ");
+        unit = convert.nextLine().toUpperCase();
+
+        newTemperature = (unit.equals("C")) ? (temperature - 32) * 5 / 9 : (temperature * 9/5) + 32;
+        System.out.printf("Your temperature is :%.2f °%s%n  ", newTemperature, unit);
+
+        convert.close();
+    }
+}
